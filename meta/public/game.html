@@ -17,8 +17,8 @@ window.__NH=[];window.__nh=function(sp){__NH.push(sp);};(function lp(){requestAn
 <style>
 @font-face{font-family:"Galmuri";font-weight:400;font-display:swap;src:url(a/6ff2a47b16cb.woff2) format("woff2")}
 @font-face{font-family:"Galmuri";font-weight:700 900;font-display:swap;src:url(a/04bce5f68add.woff2) format("woff2")}
-@font-face{font-family:"Galmuri";font-weight:400;font-display:swap;src:url(a/gmx4.woff) format("woff");unicode-range:U+AC00,U+AC04,U+AC8C,U+ACA0,U+ACE0,U+ACE7,U+AE30,U+B179,U+B294,U+B2C8,U+B2E4,U+B3CC,U+B4DC,U+B85C,U+B9BD,U+BA39,U+BB34,U+BC29,U+BD59,U+BD80,U+C11C,U+C313,U+C544,U+C559,U+C560,U+C5D0,U+C608,U+C694,U+C6D4,U+C73C,U+C740,U+C74D,U+C751,U+C785,U+C804,U+CC38,U+CE35,U+CE58,U+CEF5,U+D0C1,U+D130,U+D559,U+D604,U+D734}
-@font-face{font-family:"Galmuri";font-weight:700 900;font-display:swap;src:url(a/gmx7.woff) format("woff");unicode-range:U+AC00,U+AC04,U+AC8C,U+ACA0,U+ACE0,U+ACE7,U+AE30,U+B179,U+B294,U+B2C8,U+B2E4,U+B3CC,U+B4DC,U+B85C,U+B9BD,U+BA39,U+BB34,U+BC29,U+BD59,U+BD80,U+C11C,U+C313,U+C544,U+C559,U+C560,U+C5D0,U+C608,U+C694,U+C6D4,U+C73C,U+C740,U+C74D,U+C751,U+C785,U+C804,U+CC38,U+CE35,U+CE58,U+CEF5,U+D0C1,U+D130,U+D559,U+D604,U+D734}
+@font-face{font-family:"Galmuri";font-weight:400;font-display:swap;src:url(a/gmx4.woff) format("woff");unicode-range:U+AC00,U+AC04,U+AC8C,U+ACA0,U+ACE0,U+ACE7,U+AE30,U+B179,U+B294,U+B2C8,U+B2E4,U+B3CC,U+B4DC,U+B85C,U+B9BD,U+BA39,U+BB34,U+BC29,U+BD59,U+BD80,U+C11C,U+C2B5,U+C313,U+C544,U+C559,U+C560,U+C5D0,U+C608,U+C694,U+C6D4,U+C73C,U+C740,U+C74D,U+C751,U+C785,U+C804,U+CC38,U+CE35,U+CE58,U+CEF5,U+D0C1,U+D130,U+D559,U+D604,U+D734}
+@font-face{font-family:"Galmuri";font-weight:700 900;font-display:swap;src:url(a/gmx7.woff) format("woff");unicode-range:U+AC00,U+AC04,U+AC8C,U+ACA0,U+ACE0,U+ACE7,U+AE30,U+B179,U+B294,U+B2C8,U+B2E4,U+B3CC,U+B4DC,U+B85C,U+B9BD,U+BA39,U+BB34,U+BC29,U+BD59,U+BD80,U+C11C,U+C2B5,U+C313,U+C544,U+C559,U+C560,U+C5D0,U+C608,U+C694,U+C6D4,U+C73C,U+C740,U+C74D,U+C751,U+C785,U+C804,U+CC38,U+CE35,U+CE58,U+CEF5,U+D0C1,U+D130,U+D559,U+D604,U+D734}
 </style>
 <style>
 /* Layout: full-bleed pixel diorama; logo + staff row top-left, menu FAB top-right, pixel half-button bottom-right,
@@ -1286,13 +1286,13 @@ const panSteel=new T3.MeshLambertMaterial({color:'#c3ccd8',side:T3.DoubleSide});
 FLAVORS.slice(0,10).forEach((f,i)=>{ const P=PANS[i], TOP=SH_H, pw=P.w-0.012, pd=P.d-0.012;
  const sh=new T3.Mesh(panShell(pw-0.02,pd-0.02),panSteel); sh.position.set(P.x,TOP,P.z); sh.receiveShadow=true; SHG.add(sh);
  const gc=new T3.Color(f.c), hsl={}; gc.getHSL(hsl); gc.setHSL(hsl.h,Math.min(1,hsl.s*1.25+0.05),Math.min(0.9,hsl.l*1.06));   // a bit more saturated so the ten flavours read after pixelisation
- const cream=new T3.Mesh(creamGeo(pw-0.028,pd-0.028,i*31+7),new T3.MeshLambertMaterial({color:gc})); cream.position.set(P.x,TOP+0.004,P.z); cream.castShadow=true; cream.receiveShadow=true; cream.userData.tub=i; SHG.add(cream);
+ const cream=new T3.Mesh(creamGeo(pw-0.028,pd-0.028,i*31+7),new T3.MeshLambertMaterial({color:gc})); cream.position.set(P.x,TOP+0.004,P.z); cream.castShadow=true; cream.receiveShadow=true; cream.userData.tub=i; cream.userData.jh=1; SHG.add(cream);
  const lumps=[];
  // flavour card: upright, clipped along the customer-side wall inside the glass (as in the staff-view photo)
  const ct=cardTex(f.n,i+7); ct.minFilter=T3.NearestFilter; cardTexs.push(ct); const card=new T3.Mesh(new T3.PlaneGeometry(0.084,0.118),new T3.MeshBasicMaterial({map:ct,side:T3.DoubleSide,transparent:true,alphaTest:0.5}));
- if(P.row){ card.position.set(P.x,TOP+0.11,SH_D/2-0.1); card.rotation.x=-0.42; } else { card.position.set(P.x,TOP+0.17,-SH_D/2+0.05); card.rotation.set(-0.12,Math.PI,0); } SHG.add(card);   // staff-side pans: card on the staff edge
+ if(P.row){ card.position.set(P.x,TOP+0.11,SH_D/2-0.1); card.rotation.x=-0.42; } else { card.position.set(P.x,TOP+0.17,-SH_D/2+0.05); card.rotation.set(-0.12,Math.PI,0); } card.userData.jh=1; SHG.add(card);   // staff-side pans: card on the staff edge
  // spade standing in the pan, handle up
- const pad=mkScoop(); pad.scale.setScalar(1.25); pad.position.set(P.x+(i%2?-1:1)*P.w*0.14,TOP+0.13,P.z-P.d/2+0.07); pad.rotation.set(0.62,(i%2?0.22:-0.22),0); SHG.add(pad);
+ const pad=mkScoop(); pad.scale.setScalar(1.25); pad.position.set(P.x+(i%2?-1:1)*P.w*0.14,TOP+0.13,P.z-P.d/2+0.07); pad.rotation.set(0.62,(i%2?0.22:-0.22),0); pad.userData.jh=1; SHG.add(pad); window.__SHG=SHG;
  tubs.push({i,x:SW_X(P.x),z:SW_Z(P.z),row:P.row?1:0,level:0.85+Math.random()*0.15,mesh:cream,lumps,pad,f}); });
 // white wire grille between the front pans and the glass (fan vent in the staff-view photo)
 { SB(IW,0.012,0.07,'#dfe4e8',0,SH_H+0.005,SH_D/2-0.17); }   // (the 6 mm bars shimmered at pixel size)
@@ -4391,7 +4391,7 @@ function frame(now){ window.__nokF=(window.__nokF||0)+1; if(false){ requestAnima
  function bagOnHands(){ if(!LA){ LA=armLen(P.aL); LB=armLen(P.aR); } g.updateMatrixWorld(true); const wsA=new V3(); P.aL.getWorldScale(wsA); _h1.set(0,-LA*0.8*er/wsA.y,0); P.aL.localToWorld(_h1); _h2.set(0,-LB*0.8*er/wsA.y,0); P.aR.localToWorld(_h2); _h1.add(_h2).multiplyScalar(0.5); P.body.worldToLocal(_h1); bag.position.copy(_h1); bag.position.y-=0.3*1.3/SC; }   /* the bag hangs from both hands in front */
  let lt=performance.now();
  window.__kitP=P; window.__kitchenTick=function(){ const now=performance.now(), dt=Math.min(0.1,(now-lt)/1000)*(S.speed||1); lt=now;
-  const open=window.AUTO_UI&&window.AUTO_UI.mood&&window.AUTO_UI.mood()!=='night'; if(!window.__kReady) g.visible=open; if(!open){ if(errand){ endErr(); steps=[]; cur=null; g.position.set(0.88,FY,-4.12); } return; } if(!g.visible&&!(cur&&cur.k==='help')){ window.__kReady=false; g.visible=true; }   /* 오기전에: never left hidden after a time / season switch */ const spd=window.__rushNow?2.2:1;
+  const open=window.AUTO_UI&&window.AUTO_UI.mood&&window.AUTO_UI.mood()!=='night'&&!window.__JAN; if(!window.__kReady||window.__JAN) g.visible=open; if(!open){ if(errand){ endErr(); steps=[]; cur=null; g.position.set(0.88,FY,-4.12); } return; } if(!g.visible&&!(cur&&cur.k==='help')){ window.__kReady=false; g.visible=true; }   /* 오기전에: never left hidden after a time / season switch */ const spd=window.__rushNow?2.2:1;
   if(window.__rushNow&&!g.userData.toHelp&&!window.__kReady){ g.userData.toHelp=1; tub.visible=false; const gp=window.__s2GapWorld?window.__s2GapWorld():null; steps=[].concat(W([KK]),gp?[{k:'w',x:gp.x,z:gp.z}]:W([KS]),[{k:'help'}]); cur=null; }
   /* watchdog: she is only allowed to be 'away helping' while the second staff is actually out front; if that one is not on
      screen for 2 s (e.g. after the season was switched mid-rush) she comes straight back, so nobody vanishes */
@@ -5083,8 +5083,8 @@ html button{opacity:.95}.xclosed .gt{display:none!important}.xtt{word-break:keep
 <style>
 
 @font-face{font-family:"Galmuri";font-weight:700 900;font-display:swap;src:url(a/04bce5f68add.woff2) format("woff2")}
-@font-face{font-family:"Galmuri";font-weight:400;font-display:swap;src:url(a/gmx4.woff) format("woff");unicode-range:U+AC00,U+AC04,U+AC8C,U+ACA0,U+ACE0,U+ACE7,U+AE30,U+B179,U+B294,U+B2C8,U+B2E4,U+B3CC,U+B4DC,U+B85C,U+B9BD,U+BA39,U+BB34,U+BC29,U+BD59,U+BD80,U+C11C,U+C313,U+C544,U+C559,U+C560,U+C5D0,U+C608,U+C694,U+C6D4,U+C73C,U+C740,U+C74D,U+C751,U+C785,U+C804,U+CC38,U+CE35,U+CE58,U+CEF5,U+D0C1,U+D130,U+D559,U+D604,U+D734}
-@font-face{font-family:"Galmuri";font-weight:700 900;font-display:swap;src:url(a/gmx7.woff) format("woff");unicode-range:U+AC00,U+AC04,U+AC8C,U+ACA0,U+ACE0,U+ACE7,U+AE30,U+B179,U+B294,U+B2C8,U+B2E4,U+B3CC,U+B4DC,U+B85C,U+B9BD,U+BA39,U+BB34,U+BC29,U+BD59,U+BD80,U+C11C,U+C313,U+C544,U+C559,U+C560,U+C5D0,U+C608,U+C694,U+C6D4,U+C73C,U+C740,U+C74D,U+C751,U+C785,U+C804,U+CC38,U+CE35,U+CE58,U+CEF5,U+D0C1,U+D130,U+D559,U+D604,U+D734}
+@font-face{font-family:"Galmuri";font-weight:400;font-display:swap;src:url(a/gmx4.woff) format("woff");unicode-range:U+AC00,U+AC04,U+AC8C,U+ACA0,U+ACE0,U+ACE7,U+AE30,U+B179,U+B294,U+B2C8,U+B2E4,U+B3CC,U+B4DC,U+B85C,U+B9BD,U+BA39,U+BB34,U+BC29,U+BD59,U+BD80,U+C11C,U+C2B5,U+C313,U+C544,U+C559,U+C560,U+C5D0,U+C608,U+C694,U+C6D4,U+C73C,U+C740,U+C74D,U+C751,U+C785,U+C804,U+CC38,U+CE35,U+CE58,U+CEF5,U+D0C1,U+D130,U+D559,U+D604,U+D734}
+@font-face{font-family:"Galmuri";font-weight:700 900;font-display:swap;src:url(a/gmx7.woff) format("woff");unicode-range:U+AC00,U+AC04,U+AC8C,U+ACA0,U+ACE0,U+ACE7,U+AE30,U+B179,U+B294,U+B2C8,U+B2E4,U+B3CC,U+B4DC,U+B85C,U+B9BD,U+BA39,U+BB34,U+BC29,U+BD59,U+BD80,U+C11C,U+C2B5,U+C313,U+C544,U+C559,U+C560,U+C5D0,U+C608,U+C694,U+C6D4,U+C73C,U+C740,U+C74D,U+C751,U+C785,U+C804,U+CC38,U+CE35,U+CE58,U+CEF5,U+D0C1,U+D130,U+D559,U+D604,U+D734}
 body,button,input,textarea,select{font-family:"Galmuri",var(--sans),sans-serif;-webkit-font-smoothing:none}
 </style>
 <style>
@@ -8868,7 +8868,7 @@ window.exUpd=function(s,zs){
   var rt=s;try{var r=wxNC.getBoundingClientRect();dEl.style.top=(r.bottom+16<innerHeight-76?r.bottom+4:Math.max(4,r.top-16))+'px';dEl.style.display=(r.height>0)?'':'none';}catch(e){}
   if(Math.floor(s)%60===0)dTxt();
   swHead(BD[0],window.__hk||hotK,0,rt);if(S2&&S2H){if(!BD[1])BD[1]=mkBeads(S2H);swHead(BD[1],S2.visible?(window.__hk||hotK):0,0.37,rt);}
-  skyUpd(s);if(PRE){stf.visible=false;try{stfBub.visible=false;}catch(e){}if(S2)S2.visible=false;}zoF=zs>0.85&&!FPV&&zm<0.5;gtPos();cdUpd(rt);rbUpd(rt);gbUpd(rt);};
+  skyUpd(s);if(PRE||window.__JAN){stf.visible=false;try{stfBub.visible=false;}catch(e){}if(S2)S2.visible=false;}zoF=zs>0.85&&!FPV&&zm<0.5;gtPos();cdUpd(rt);rbUpd(rt);gbUpd(rt);};
 
 
 /* ---- door-wall decorations (clock sign, glass, notice box) fade out with the wall when zooming in ---- */
@@ -10498,7 +10498,7 @@ window.__autoQ=loop;
 window.__hiDone=1;   /* no greeting: the logo's bubble carries the holiday notice, and only that */
 var rnd=function(a,b){ return a+Math.random()*(b-a); }, pick=function(a){ return a[(Math.random()*a.length)|0]; }, clamp=function(v,a,b){ return v<a?a:v>b?b:v; };
 function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=(Math.random()*(i+1))|0, t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-var SC=0.4928, GY=0.012, G_=9, stat=null, root=null, M=[], OB=[], now=0, X0=-10.47;
+var shT=-1, SC=0.4928, GY=0.012, G_=9, stat=null, root=null, M=[], OB=[], now=0, X0=-10.47;
 function ok(){ return window.NOK&&NOK.scene&&NOK.S&&window.AUTO&&AUTO.mkPerson&&AUTO.applyV&&AUTO.mkV&&window.dressKitchen&&window.PLINTH&&window.THREE&&window.__people; }
 
 /* ---------- snow: balls, puffs ---------- */
@@ -10782,11 +10782,13 @@ function init(){ BAKE=new THREE.MeshLambertMaterial({vertexColors:true}); root=n
   setTimeout(roofScan,2500);
   try{ if(window.AUTO_UI){ AUTO_UI.tour=AUTO_UI.work=function(){}; } }catch(e){}
   try{ var sr=document.getElementById('staffRow'); if(sr) sr.style.display='none'; }catch(e){}   /* nobody is on shift */
-  try{ var NOTE='📢 1월 녹기 전에는 방학 기간 입니다,,\n2월에 곧 뵙겠읍니다,,', hi=document.getElementById('hi'); if(hi) hi.style.wordBreak='keep-all'; window.__logoSay=function(){}; window.__hiDone=1;
-    var keep=function(){ if(!hi) return; if(hi.textContent!==NOTE) hi.textContent=NOTE; if(!hi.classList.contains('on')) hi.classList.add('on'); }; keep(); setInterval(keep,700); }catch(e){}
+  try{ var NOTE='📢 1월 녹기 전에는 방학 기간 입니다,,\n곧 2월에 뵙겠습니다,,!', hi=document.getElementById('hi'), fitW=0;
+    var fit=function(){ if(!hi||fitW===innerWidth) return; fitW=innerWidth; hi.style.whiteSpace='pre'; hi.style.maxWidth='calc(100vw - 138px)'; for(var fs=13;fs>=9;fs-=0.5){ hi.style.fontSize=fs+'px'; if(hi.scrollWidth<=hi.clientWidth+1) break; } };   /* one line each, never wrapped or cut: the bubble runs further right, and on a narrow screen the type steps down */ window.__logoSay=function(){}; window.__hiDone=1;
+    var keep=function(){ if(!hi) return; if(hi.textContent!==NOTE) hi.textContent=NOTE; if(!hi.classList.contains('on')) hi.classList.add('on'); fit(); }; keep(); setInterval(keep,700); }catch(e){}
   start('split'); SCN.dur=24; window.__jan={M:M,SM:SM,start:start,scn:function(){ return SCN; },CR:CR};
   var last=0; (function lp(t){ requestAnimationFrame(lp); var dt=Math.min(window.__janMax||0.05,((t||0)-last)/1000||0.016); last=t||0; now=(t||0)/1000;
-    try{ if(window.__kStaffG&&window.__kStaffG.visible) window.__kStaffG.visible=false;   /* nobody is making ice cream in January */ cryTick(dt); var on=NOK.S.season===5, gf=0, hr=12; try{ gf=GFADE.value; }catch(e){} try{ hr=NOK.hourOf(NOK.simDate()); }catch(e){} stat.visible=on&&gf<0.5; root.visible=stat.visible&&hr>=7&&hr<21.84;   /* they play till 9:50 pm and are out again in the morning */
+    try{ if(window.__kStaffG&&window.__kStaffG.visible) window.__kStaffG.visible=false; if(window.__stfG&&window.__stfG.visible) window.__stfG.visible=false;   /* nobody is at work in January: neither the maker in the kitchen nor whoever serves */
+      if(window.__SHG&&((now*2|0)!==shT)){ shT=now*2|0; var ch=window.__SHG.children; for(var ci=0;ci<ch.length;ci++) if(ch[ci].userData.jh&&ch[ci].visible) ch[ci].visible=false; }   /* and the showcase stands empty */ cryTick(dt); var on=NOK.S.season===5, gf=0, hr=12; try{ gf=GFADE.value; }catch(e){} try{ hr=NOK.hourOf(NOK.simDate()); }catch(e){} stat.visible=on&&gf<0.5; root.visible=stat.visible&&hr>=7&&hr<21.84;   /* they play till 9:50 pm and are out again in the morning */
       OUTL.color.setHex(0x7d9ad2).multiplyScalar(1-0.6*clamp(((NOK.S.night||0)-0.25)/0.5,0,1)*0.85); if(!on) return; tickSM(dt); if(!root.visible) return;
       SCN.t+=dt; if(SCN.k==='big') gTick(dt); else if(SCN.k==='run') uTick(dt);
       M.forEach(function(m){ if(m.flinch>0&&SCN.k!=='big'){ m.flinch-=dt; m.pose='hit'; m.mv=0; } else if(m.role==='fight') fTick(m,dt); else if(m.role==='build') bTick(m,dt); else if(m.role==='roll') rTick(m,dt);
